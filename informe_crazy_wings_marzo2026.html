@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Wings — Informe de Resultados · Marzo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --bg: #080b0d;
+    --bg2: #0f1215;
+    --bg3: #171b1f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #edf0f2;
+    --text2: #8a9099;
+    --text3: #4a5260;
+    --orange: #1e6b3e;
+    --orange2: #2d9459;
+    --orange-dim: rgba(30,107,62,0.15);
+    --green: #155230;
+    --green2: #2d9459;
+    --green-dim: rgba(21,82,48,0.18);
+    --gold: #3d9460;
+    --gold-dim: rgba(61,148,96,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,13,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: .08em;
+    color: var(--orange);
+  }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(232,98,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 24px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before, .hero-label::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--orange);
+    opacity: .4;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 140px);
+    line-height: .9;
+    letter-spacing: .04em;
+    position: relative;
+    color: var(--text);
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--text2);
+    margin: 24px 0 48px;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    position: relative;
+  }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .hero-meta-item .val span { color: var(--orange); }
+  .hero-meta-item .lbl {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: 6px;
+  }
+  .hero-divider {
+    width: 1px;
+    background: var(--border2);
+    align-self: stretch;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text3);
+    font-size: 11px;
+    letter-spacing: .1em;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--text3), transparent);
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--orange); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1;
+    letter-spacing: .03em;
+    margin-bottom: 40px;
+    color: var(--text);
+  }
+  .section-title em { font-style: italic; color: var(--orange); font-family: 'DM Serif Display', serif; }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+  .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .kpi {
+    background: var(--bg2);
+    padding: 28px 24px;
+    transition: background .2s;
+  }
+  .kpi:hover { background: var(--bg3); }
+  .kpi .v {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: .02em;
+  }
+  .kpi .v.orange { color: var(--orange); }
+  .kpi .v.green { color: var(--green2); }
+  .kpi .l {
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .kpi .s { font-size: 12px; color: var(--text2); }
+  .kpi .chg {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green2);
+    margin-top: 6px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text3);
+    background: var(--bg3);
+  }
+
+  /* BAR CHARTS */
+  .bar-wrap { padding: 20px 24px; }
+  .bar-item { margin-bottom: 16px; }
+  .bar-item:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .bar-meta .name { color: var(--text); font-weight: 500; }
+  .bar-meta .num { color: var(--text2); font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: .03em; }
+  .bar-track { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+    width: 0;
+  }
+  .bar-fill.orange { background: linear-gradient(90deg, var(--orange), var(--orange2)); }
+  .bar-fill.green { background: linear-gradient(90deg, var(--green), var(--green2)); }
+  .bar-fill.gold { background: linear-gradient(90deg, #8a6a1a, var(--gold)); }
+  .bar-fill.gray { background: linear-gradient(90deg, #3a3a38, #5a5a58); }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  th:not(:first-child):not(:nth-child(2)) { text-align: right; }
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: middle;
+  }
+  td:not(:first-child):not(:nth-child(2)) { text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: .03em; color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .rank-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--text3);
+    letter-spacing: .04em;
+  }
+  .rank-1 .rank-num { color: var(--orange); }
+  .post-name { font-size: 13px; color: var(--text); font-weight: 500; }
+  .post-date { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .badge {
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 4px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .badge-reel { background: rgba(232,98,42,.15); color: var(--orange2); }
+  .badge-img { background: rgba(46,107,69,.2); color: var(--green2); }
+  .badge-car { background: rgba(201,168,76,.15); color: var(--gold); }
+  .er-high { color: var(--orange) !important; font-weight: 600; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--orange-dim);
+    border: 1px solid rgba(232,98,42,.2);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 16px;
+  }
+  .highlight .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--orange);
+    flex-shrink: 0;
+    letter-spacing: .02em;
+  }
+  .highlight .desc { flex: 1; }
+  .highlight .desc h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .highlight .desc p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* RECOMENDACIONES */
+  .rec-grid { display: grid; gap: 2px; grid-template-columns: 1fr 1fr; background: var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
+  .rec-item {
+    background: var(--bg2);
+    padding: 28px 28px;
+    display: flex;
+    gap: 20px;
+    transition: background .2s;
+  }
+  .rec-item:hover { background: var(--bg3); }
+  .rec-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--border2);
+    flex-shrink: 0;
+    letter-spacing: .04em;
+  }
+  .rec-content h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .rec-content p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* CANVAS */
+  .canvas-wrap { position: relative; height: 220px; padding: 20px; }
+
+  /* AUDIENCE */
+  .aud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* PAUTA */
+  .pauta-hero {
+    background: var(--green-dim);
+    border: 1px solid rgba(46,107,69,.25);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background-image: none;
+    margin-bottom: 16px;
+  }
+  .pauta-kpi { padding: 0 24px; border-right: 1px solid rgba(255,255,255,0.07); }
+  .pauta-kpi:first-child { padding-left: 0; }
+  .pauta-kpi:last-child { border-right: none; }
+  .pauta-kpi .v { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--green2); letter-spacing: .02em; }
+  .pauta-kpi .l { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+  .pauta-kpi .s { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  /* DIVIDER */
+  .full-divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  footer img { width: 80px; opacity: .6; margin-bottom: 16px; filter: brightness(10); }
+  footer p { font-size: 12px; color: var(--text3); line-height: 1.8; }
+
+  /* ANIMATE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 60px 20px; }
+    .hero-meta { gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .kpi-grid-3 { grid-template-columns: 1fr 1fr; }
+    .two-col, .three-col, .rec-grid, .aud-grid { grid-template-columns: 1fr; }
+    .highlight { flex-direction: column; gap: 16px; }
+    .highlight .big-num { font-size: 60px; }
+    .pauta-hero { grid-template-columns: 1fr; gap: 24px; }
+    .pauta-kpi { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 24px; }
+    .pauta-kpi:last-child { border-bottom: none; padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">CRAZY WINGS · INFORME MARZO 2026</div>
+  <div class="nav-links">
+    <a href="#resumen">Resumen</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#facebook">Facebook</a>
+    <a href="#audiencia">Audiencia</a>
+    <a href="#pauta">Pauta</a>
+    <a href="#siguiente">Próximo mes</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-label">Informe de Resultados · Preparado por Áurea Estudio Creativo</div>
+  <h1 class="hero-title">CRAZY<br><span>WINGS</span></h1>
+  <p class="hero-sub">Marzo 10 – Abril 9, 2026 · Redes Sociales</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="val"><span>76.7</span>K</div>
+      <div class="lbl">Vistas totales</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val"><span>~31</span>K</div>
+      <div class="lbl">Personas alcanzadas</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val"><span>+100</span></div>
+      <div class="lbl">Nuevos seguidores</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val"><span>619</span></div>
+      <div class="lbl">Interacciones</div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<!-- RESUMEN GENERAL -->
+<section id="resumen">
+  <div class="fade-up">
+    <div class="section-tag">01 · Visión General</div>
+    <h2 class="section-title">El mes en <em>números</em></h2>
+  </div>
+  <div class="kpi-grid fade-up">
+    <div class="kpi">
+      <div class="l">Vistas totales</div>
+      <div class="v orange" data-count="76719">0</div>
+      <div class="s">Facebook + Instagram</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Personas alcanzadas</div>
+      <div class="v" data-count="31000">0</div>
+      <div class="s">Audiencia única</div>
+      <div class="chg">+549% vs período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Interacciones totales</div>
+      <div class="v" data-count="619">0</div>
+      <div class="s">Likes, shares, saves, comentarios</div>
+      <div class="chg">+249% vs período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Nuevos seguidores</div>
+      <div class="v green" data-count="100">0</div>
+      <div class="s">IG + Facebook combinados</div>
+    </div>
+  </div>
+  <div class="kpi-grid fade-up">
+    <div class="kpi">
+      <div class="l">Seguidores IG actuales</div>
+      <div class="v" data-count="903">0</div>
+      <div class="chg">+11.3% este mes</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Visitas al perfil</div>
+      <div class="v" data-count="1420">0</div>
+      <div class="s">IG + Facebook</div>
+      <div class="chg">+356% vs período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Clics al link del bio</div>
+      <div class="v" data-count="86">0</div>
+      <div class="chg">+177% vs período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Publicaciones</div>
+      <div class="v orange" data-count="17">0</div>
+      <div class="s">Contenido activo todo el mes</div>
+    </div>
+  </div>
+
+  <div class="card fade-up" style="margin-top:16px">
+    <div class="card-header">Distribución por plataforma</div>
+    <div class="bar-wrap">
+      <div class="bar-item">
+        <div class="bar-meta"><span class="name">Instagram</span><span class="num">48,919 vistas · 93.5% de interacciones</span></div>
+        <div class="bar-track"><div class="bar-fill orange" data-w="89"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="name">Facebook</span><span class="num">27,800 vistas · 6.5% de interacciones</span></div>
+        <div class="bar-track"><div class="bar-fill gray" data-w="36"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="fade-up">
+    <div class="section-tag">02 · Instagram</div>
+    <h2 class="section-title">Instagram — <em>resultados</em></h2>
+  </div>
+
+  <div class="kpi-grid fade-up">
+    <div class="kpi">
+      <div class="l">Vistas totales</div>
+      <div class="v orange" data-count="48919">0</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Cuentas alcanzadas</div>
+      <div class="v" data-count="16339">0</div>
+      <div class="chg">+549.9%</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Visitas al perfil</div>
+      <div class="v" data-count="1182">0</div>
+      <div class="chg">+356.4%</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Nuevos seguidores netos</div>
+      <div class="v green" data-count="92">0</div>
+      <div class="s">103 follows · 11 unfollows</div>
+    </div>
+  </div>
+
+  <div class="highlight fade-up">
+    <div class="big-num">33K</div>
+    <div class="desc">
+      <h3>Publicación más vista del mes</h3>
+      <p>El reel del 27 de marzo — "Lo mejor de la semana empieza aquí" — fue la pieza con mayor alcance: 33,000 vistas, 16,271 personas alcanzadas y 247 likes. Un contenido que comunicó las dos promos semanales en un solo video generó el mayor impacto del período.</p>
+    </div>
+  </div>
+
+  <div class="card fade-up">
+    <div class="card-header">Interacciones por tipo de contenido</div>
+    <div class="bar-wrap">
+      <div class="bar-item">
+        <div class="bar-meta"><span class="name">Stories</span><span class="num">39.9% — #1 del mes</span></div>
+        <div class="bar-track"><div class="bar-fill green" data-w="39.9"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="name">Reels</span><span class="num">38.2%</span></div>
+        <div class="bar-track"><div class="bar-fill orange" data-w="38.2"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span class="name">Publicaciones (imagen + carousel)</span><span class="num">21.9%</span></div>
+        <div class="bar-track"><div class="bar-fill gray" data-w="21.9"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade-up">
+    <div class="card-header">Ranking de publicaciones — Instagram</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Publicación</th>
+            <th>Vistas</th>
+            <th>Alcance</th>
+            <th>Likes</th>
+            <th>ER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="rank-1">
+            <td><span class="rank-num">01</span></td>
+            <td><div class="post-name">Lo mejor de la semana — alitas + hamburguesas<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 27</div></td>
+            <td>33,000</td><td>16,271</td><td>247</td><td class="er-high">1.9%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">02</span></td>
+            <td><div class="post-name">Si tu mente dice "tengo hambre"<span class="badge badge-reel">Reel</span></div><div class="post-date">Abr 4</div></td>
+            <td>2,000</td><td>460</td><td>6</td><td>2.1%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">03</span></td>
+            <td><div class="post-name">Besos gratis en Crazy Wings<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 19</div></td>
+            <td>1,200</td><td>674</td><td>29</td><td class="er-high">5.5%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">04</span></td>
+            <td><div class="post-name">Reto del día — limonada gratis<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 24</div></td>
+            <td>1,100</td><td>595</td><td>11</td><td>2.2%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">05</span></td>
+            <td><div class="post-name">Nueva Crazy Lemon — bebida gratis<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 14</div></td>
+            <td>933</td><td>365</td><td>5</td><td>2.1%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">06</span></td>
+            <td><div class="post-name">Miércoles de hamburguesas — promo 2x1<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 25</div></td>
+            <td>710</td><td>397</td><td>2</td><td>1.8%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">07</span></td>
+            <td><div class="post-name">Comer bien no es para cualquiera — GOATs<span class="badge badge-img">Imagen</span></div><div class="post-date">Abr 3</div></td>
+            <td>674</td><td>379</td><td>8</td><td>2.4%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">08</span></td>
+            <td><div class="post-name">Hay martes normales… los de Crazy Wings<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 21</div></td>
+            <td>619</td><td>368</td><td>6</td><td>1.1%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">09</span></td>
+            <td><div class="post-name">Arranca la semana como se debe<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 30</div></td>
+            <td>600</td><td>301</td><td>6</td><td>2.7%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">10</span></td>
+            <td><div class="post-name">La semana ya viene con instrucciones claras<span class="badge badge-img">Imagen</span></div><div class="post-date">Abr 2</div></td>
+            <td>583</td><td>340</td><td>4</td><td>1.8%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">11</span></td>
+            <td><div class="post-name">Semana de fútbol — el plan ya está listo<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 23</div></td>
+            <td>569</td><td>298</td><td>1</td><td>0.7%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">12</span></td>
+            <td><div class="post-name">Hoy no es un martes cualquiera — alitas 2x1<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 24</div></td>
+            <td>514</td><td>265</td><td>5</td><td>2.3%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">13</span></td>
+            <td><div class="post-name">Crazy Wings siempre será tu objetivo brillante<span class="badge badge-car">Carousel</span></div><div class="post-date">Abr 9</div></td>
+            <td>504</td><td>222</td><td>6</td><td>3.2%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">14</span></td>
+            <td><div class="post-name">Dicen que es fácil… hasta que lo intentas<span class="badge badge-reel">Reel</span></div><div class="post-date">Abr 7</div></td>
+            <td>462</td><td>267</td><td>4</td><td>1.5%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">15</span></td>
+            <td><div class="post-name">Hay miércoles normales… los de Crazy Wings<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 23</div></td>
+            <td>460</td><td>327</td><td>8</td><td>2.8%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">16</span></td>
+            <td><div class="post-name">Flores amarillas — hazlo diferente<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 21</div></td>
+            <td>420</td><td>235</td><td>7</td><td>3.8%</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">17</span></td>
+            <td><div class="post-name">Semana de fútbol — emociones fuertes<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 22</div></td>
+            <td>384</td><td>284</td><td>8</td><td>2.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- FACEBOOK -->
+<section id="facebook">
+  <div class="fade-up">
+    <div class="section-tag">03 · Facebook</div>
+    <h2 class="section-title">Facebook — <em>resultados</em></h2>
+  </div>
+  <div class="kpi-grid fade-up">
+    <div class="kpi">
+      <div class="l">Vistas totales</div>
+      <div class="v orange" data-count="27800">0</div>
+      <div class="chg">+4,400% vs período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Espectadores únicos</div>
+      <div class="v" data-count="14700">0</div>
+      <div class="chg">+6,300%</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Visitas a la página</div>
+      <div class="v" data-count="238">0</div>
+      <div class="chg">+128.8%</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Nuevos seguidores</div>
+      <div class="v green" data-count="8">0</div>
+    </div>
+  </div>
+
+  <div class="card fade-up">
+    <div class="card-header">Ranking de publicaciones — Facebook (top 8)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Publicación</th><th>Vistas</th><th>Alcance</th><th>Reacciones</th></tr>
+        </thead>
+        <tbody>
+          <tr class="rank-1">
+            <td><span class="rank-num">01</span></td>
+            <td><div class="post-name">Si tu mente dice "tengo hambre"<span class="badge badge-reel">Reel</span></div><div class="post-date">Abr 4</div></td>
+            <td>1,322</td><td>1,100</td><td>10</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">02</span></td>
+            <td><div class="post-name">Lo mejor de la semana — alitas + hamburguesas<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 27</div></td>
+            <td>820</td><td>730</td><td>5</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">03</span></td>
+            <td><div class="post-name">Hay martes normales… los de Crazy Wings<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 21</div></td>
+            <td>155</td><td>81</td><td>2</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">04</span></td>
+            <td><div class="post-name">Besos gratis en Crazy Wings<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 19</div></td>
+            <td>91</td><td>46</td><td>1</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">05</span></td>
+            <td><div class="post-name">Reto del día — limonada gratis<span class="badge badge-reel">Reel</span></div><div class="post-date">Mar 24</div></td>
+            <td>73</td><td>40</td><td>2</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">06</span></td>
+            <td><div class="post-name">Crazy Wings objetivo brillante<span class="badge badge-car">Carousel</span></div><div class="post-date">Abr 9</div></td>
+            <td>21</td><td>11</td><td>4</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">07</span></td>
+            <td><div class="post-name">Nueva Crazy Lemon — bebida gratis<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 14</div></td>
+            <td>20</td><td>11</td><td>1</td>
+          </tr>
+          <tr>
+            <td><span class="rank-num">08</span></td>
+            <td><div class="post-name">Arranca la semana como se debe<span class="badge badge-img">Imagen</span></div><div class="post-date">Mar 30</div></td>
+            <td>19</td><td>10</td><td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- AUDIENCIA -->
+<section id="audiencia">
+  <div class="fade-up">
+    <div class="section-tag">04 · Tu Audiencia</div>
+    <h2 class="section-title">Quién te <em>sigue</em></h2>
+  </div>
+  <div class="aud-grid fade-up">
+    <div>
+      <div class="card">
+        <div class="card-header">Ciudades — seguidores</div>
+        <div class="bar-wrap">
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Manta</span><span class="num">73.9%</span></div>
+            <div class="bar-track"><div class="bar-fill green" data-w="73.9"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Portoviejo</span><span class="num">1.6%</span></div>
+            <div class="bar-track"><div class="bar-fill gray" data-w="8"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Guayaquil</span><span class="num">1.6%</span></div>
+            <div class="bar-track"><div class="bar-fill gray" data-w="8"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Montecristi</span><span class="num">1.6%</span></div>
+            <div class="bar-track"><div class="bar-fill gray" data-w="8"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Quito</span><span class="num">1.2%</span></div>
+            <div class="bar-track"><div class="bar-fill gray" data-w="6"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-header">Género</div>
+        <div class="bar-wrap">
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Mujeres</span><span class="num">63.7%</span></div>
+            <div class="bar-track"><div class="bar-fill orange" data-w="63.7"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span class="name">Hombres</span><span class="num">36.3%</span></div>
+            <div class="bar-track"><div class="bar-fill gray" data-w="36.3"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Rango de edad</div>
+      <div class="bar-wrap">
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">13–17</span><span class="num">2.0%</span></div>
+          <div class="bar-track"><div class="bar-fill gray" data-w="2"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">18–24</span><span class="num">20.7%</span></div>
+          <div class="bar-track"><div class="bar-fill gold" data-w="20.7"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name" style="color:var(--orange);font-weight:600">25–34 — Mayoría</span><span class="num" style="color:var(--orange)">47.4%</span></div>
+          <div class="bar-track"><div class="bar-fill orange" data-w="47.4"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">35–44</span><span class="num">24.0%</span></div>
+          <div class="bar-track"><div class="bar-fill gold" data-w="24"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">45–54</span><span class="num">4.4%</span></div>
+          <div class="bar-track"><div class="bar-fill gray" data-w="4.4"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">55–64</span><span class="num">1.1%</span></div>
+          <div class="bar-track"><div class="bar-fill gray" data-w="1.1"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span class="name">65+</span><span class="num">0.4%</span></div>
+          <div class="bar-track"><div class="bar-fill gray" data-w="0.4"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PAUTA -->
+<section id="pauta">
+  <div class="fade-up">
+    <div class="section-tag">05 · Inversión Publicitaria</div>
+    <h2 class="section-title">Pauta del <em>mes</em></h2>
+  </div>
+  <div class="pauta-hero fade-up">
+    <div class="pauta-kpi">
+      <div class="v">$23.07</div>
+      <div class="l">Invertidos en pauta</div>
+      <div class="s">Reel impulsado en Instagram</div>
+    </div>
+    <div class="pauta-kpi">
+      <div class="v">30,843</div>
+      <div class="l">Vistas generadas</div>
+      <div class="s">Desde la inversión publicitaria</div>
+    </div>
+    <div class="pauta-kpi">
+      <div class="v">726</div>
+      <div class="l">Visitas al perfil</div>
+      <div class="s">Generadas por el anuncio</div>
+    </div>
+  </div>
+  <div class="kpi-grid kpi-grid-3 fade-up">
+    <div class="kpi">
+      <div class="l">Costo por vista</div>
+      <div class="v green">$0.00075</div>
+      <div class="s">CPM muy eficiente vs mercado</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Costo por visita al perfil</div>
+      <div class="v green">$0.032</div>
+      <div class="s">Alta eficiencia de inversión</div>
+    </div>
+    <div class="kpi">
+      <div class="l">Post engagements pauta</div>
+      <div class="v orange" data-count="6916">0</div>
+      <div class="s">Generados por el anuncio</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- RECOMENDACIONES -->
+<section id="siguiente">
+  <div class="fade-up">
+    <div class="section-tag">06 · Próximo Mes</div>
+    <h2 class="section-title">Oportunidades de <em>crecimiento</em></h2>
+  </div>
+  <div class="rec-grid fade-up">
+    <div class="rec-item">
+      <div class="rec-num">01</div>
+      <div class="rec-content">
+        <h4>Activar Stories con más intención</h4>
+        <p>Los datos muestran que las Stories generan el 39.9% de todas las interacciones del mes, superando incluso a los Reels. Vamos a desarrollar un plan específico para este formato con contenido exclusivo, encuestas y promociones solo para quienes ven las historias.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">02</div>
+      <div class="rec-content">
+        <h4>Ampliar el contenido para mujeres 25–34</h4>
+        <p>El 63.7% de tu audiencia en Instagram son mujeres en ese rango de edad. Es el público que más interactúa y más potencial de conversión tiene. El siguiente mes vamos a crear piezas que hablen directamente con ese segmento.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">03</div>
+      <div class="rec-content">
+        <h4>Mantener reels de promociones dobles</h4>
+        <p>El reel que comunicó las dos promos semanales (martes y miércoles) fue la pieza con mayor alcance del mes. Este formato se vuelve pilar fijo del calendario de contenido para los próximos meses.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">04</div>
+      <div class="rec-content">
+        <h4>Más reels con humor y situaciones cotidianas</h4>
+        <p>El contenido más creativo y con más personalidad generó el mejor engagement rate orgánico del mes (5.5%). Vamos a producir al menos dos piezas de este tipo por mes — contenido que conecte por lo que dice, no por el presupuesto que tiene.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">05</div>
+      <div class="rec-content">
+        <h4>Optimizar la inversión publicitaria</h4>
+        <p>Con la experiencia de este mes, vamos a refinar la segmentación y el proceso de pauta para maximizar el retorno de cada dólar: mejor timing, segmentación más precisa por audiencia y medición de resultados desde el primer día del anuncio.</p>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-num">06</div>
+      <div class="rec-content">
+        <h4>Incorporar medición de conversión real</h4>
+        <p>El siguiente paso es conectar la actividad en redes con visitas reales al local. Vamos a implementar un enlace de seguimiento en el perfil para medir cuántas personas llegan a contactar o visitar Crazy Wings desde Instagram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px">Preparado por</p>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.1em;color:var(--green2);margin-bottom:4px">ÁUREA</div>
+  <div style="font-size:11px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px">Estudio Creativo</div>
+  <p style="font-size:12px;color:var(--text3);line-height:2">
+    Informe de Resultados · Crazy Wings · Marzo–Abril 2026<br>
+    Período: 10 de marzo – 9 de abril de 2026<br>
+    Fuentes: Meta Business Suite · Instagram Insights · Facebook Insights
+  </p>
+</footer>
+
+<script>
+// Intersection Observer para animaciones
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+      // Animar barras
+      el.target.querySelectorAll('.bar-fill[data-w]').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 100);
+      });
+      // Animar contadores
+      el.target.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        const duration = 1400;
+        const start = performance.now();
+        const update = (time) => {
+          const progress = Math.min((time - start) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(ease * target);
+          el.textContent = current.toLocaleString('es-EC');
+          if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// También animar barras al cargar para las visibles
+setTimeout(() => {
+  document.querySelectorAll('.bar-fill[data-w]').forEach(bar => {
+    const rect = bar.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      bar.style.width = bar.dataset.w + '%';
+    }
+  });
+}, 300);
+</script>
+</body>
+</html>
