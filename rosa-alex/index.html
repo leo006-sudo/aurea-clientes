@@ -13,11 +13,11 @@
    PICTURE: la foto principal completa en portada.
    COLOUR and TYPE: blanco cálido, tinta café, dorado viejo; Pinyon Script para los nombres, Cormorant para el lugar.
    LAYOUT: pliegos que alternan foto sola, pares y tríos; visor a pantalla completa. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fdfbf7,#1c1612);--paper:light-dark(#f6f0e6,#251d17);
 --ink:light-dark(#3a2c22,#efe5d6);--soft:light-dark(#8a7663,#b5a38e);
 --gold:light-dark(#a8834f,#c9a46c);--line:light-dark(#e6dccb,#3a2f26)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
